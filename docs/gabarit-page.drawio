@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="gabarit" name="Gabarit des pages">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titre" value="Gabarit commun à toutes les pages — Hôtel Mehdy (SAÉ 1.04)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="820" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="page" value="Une page du site" style="rounded=1;arcSize=3;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;fontColor=#666666;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="420" height="468" as="geometry"/>
+        </mxCell>
+        <mxCell id="header" value="&lt;b&gt;Header&lt;/b&gt; : nom de l'hôtel + sous-titre (BUT R&amp;amp;T Cybersécurité)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="86" width="380" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav" value="&lt;b&gt;Navbar&lt;/b&gt; : liens vers tous les étages" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="146" width="380" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Main = {% block body %}&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="192" width="380" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="h1" value="&lt;b&gt;h1&lt;/b&gt; : titre de l'étage" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E56;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="224" width="340" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="h2a" value="&lt;b&gt;h2&lt;/b&gt; + contenu (texte, images, vidéo)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E56;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="270" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="h2b" value="&lt;b&gt;h2&lt;/b&gt; + contenu" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E56;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="336" width="340" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="concierge" value="Concierge (chatbot)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="410" width="130" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="&lt;b&gt;Footer&lt;/b&gt; : © Mehdy Bouaouz, licence CC BY-NC-ND, mentions légales" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="466" width="380" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="variantes" value="&lt;b&gt;Ce que contient le Main à chaque page&lt;/b&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Home&lt;/b&gt; (/) : façade, montgolfières, banderole, container « Find out more » (EN)&lt;br&gt;• &lt;b&gt;RDC&lt;/b&gt; (/presentation) : statue → vidéo CV, présentation&lt;br&gt;• &lt;b&gt;1er&lt;/b&gt; (/competences) : 3 ailes RT1, RT2, RT3, une section par AC&lt;br&gt;• &lt;b&gt;2e&lt;/b&gt; (/more) : loisirs, passions, projets (EN)&lt;br&gt;• &lt;b&gt;3e&lt;/b&gt; (/cv) : CV + formulaire → PDF&lt;br&gt;• &lt;b&gt;4e&lt;/b&gt; (/labs) : home lab, GitHub, TryHackMe&lt;br&gt;• /mentions-legales : éditeur, crédits des images" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;align=left;verticalAlign=top;spacing=12;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="192" width="360" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="lien" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;strokeColor=#0F6E56;" edge="1" parent="1" source="main" target="variantes">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1" value="" style="rounded=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1t" value="Identique sur toutes les pages (templates/base.html.twig)" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="64" y="583" width="420" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2" value="" style="rounded=1;fillColor=#E1F5EE;strokeColor=#0F6E56;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2t" value="Change à chaque page (templates/hotel/*.html.twig)" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="64" y="613" width="420" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

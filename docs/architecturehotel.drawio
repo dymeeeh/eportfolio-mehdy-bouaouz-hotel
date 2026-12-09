@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="archi" name="architecture-portfolio-hotel">
+    <mxGraphModel dx="1426" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="760" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Architecture du site — Portfolio B2 BOUAHOUZE Mehdi — SAÉ 1.04" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;whiteSpace=wrap;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="hotel" value="L'hôtel = site Symfony (HotelController)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;fontStyle=1;container=1;collapsible=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="220" y="70" width="680" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="&lt;b&gt;4e — Labs perso&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/labs | Home lab SOC, GitHub, TryHackMe&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="hotel">
+          <mxGeometry x="20" y="40" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="&lt;b&gt;3e — CV + formulaire PDF&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/cv | Poste de rêve : Cloud Security Engineer ; formulaire → /files/cv.pdf&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="hotel">
+          <mxGeometry x="20" y="108" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="&lt;b&gt;2e — Pour en savoir plus (EN)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/more | Loisirs, passions, projets&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="hotel">
+          <mxGeometry x="20" y="176" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="&lt;b&gt;1er — Compétences&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/competences | 3 ailes : /competences/rt1, /rt2, /rt3 (1 section par AC : preuve + Gibbs)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="hotel">
+          <mxGeometry x="20" y="244" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="rdc" value="&lt;b&gt;RDC — Présentation&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/presentation | Qui je suis, parcours, objectif&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="hotel">
+          <mxGeometry x="20" y="312" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="home" value="&lt;b&gt;Home — façade de l'hôtel (EN)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/ | Nom, groupe TP B2, phrase, container « Find out more »&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="240" y="520" width="640" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="common" value="Sur toutes les pages (base.html.twig)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;fontStyle=1;container=1;collapsible=0;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="960" y="70" width="440" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nav" value="&lt;b&gt;Navbar&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;liens vers tous les étages&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="common">
+          <mxGeometry x="20" y="40" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="asc" value="&lt;b&gt;Ascenseur&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;sélecteur d'étages&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="common">
+          <mxGeometry x="20" y="108" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="chat" value="&lt;b&gt;Concierge (chatbot)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/api/chat → ChatController → API Gemini, repli FAQ&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="common">
+          <mxGeometry x="20" y="176" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="&lt;b&gt;Footer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;© nom, licence CC BY-NC-ND, lien /mentions-legales&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="common">
+          <mxGeometry x="20" y="244" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ml" value="&lt;b&gt;Mentions légales&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;/mentions-legales | éditeur, crédits des images&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=14;arcSize=12;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="980" y="520" width="400" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e_entrer" value="Entrer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;strokeColor=#333333;fontColor=#000000;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="home" target="rdc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_more" value="container Find out more" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;fontColor=#000000;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="home" target="f2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="548" />
+              <mxPoint x="120" y="274" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="240" y="610" width="420" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="sw1" value="" style="rounded=1;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="256" y="622" width="36" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="Gris = page du site" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;whiteSpace=wrap;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="304" y="621" width="340" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sw2" value="" style="rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="256" y="654" width="36" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="Vert = élément commun à toutes les pages" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;whiteSpace=wrap;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="304" y="653" width="340" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sw3" value="" style="html=1;dashed=1;endArrow=block;endFill=1;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="256" y="696" as="sourcePoint" />
+            <mxPoint x="292" y="696" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3" value="Pointillés = lien du container" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;whiteSpace=wrap;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="304" y="685" width="340" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
