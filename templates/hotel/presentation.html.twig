@@ -1,7 +1,31 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CV{% endblock %}
+{% block title %}Présentation{% endblock %}
 
 {% block body %}
-    <h1>3e étage : CV</h1>
+    <h1>Rez-de-chaussée · Présentation</h1>
+
+    <section>
+        <h2>La statue du hall</h2>
+        {# Clic sur la statue → descend jusqu'à la vidéo (ancre #video, vue en M2) #}
+        <a href="#video">
+            <img src="{{ asset('images/statue.png') }}" alt="Statue de Mehdy, cliquer pour voir la vidéo CV" class="img-fluid">
+        </a>
+        <video id="video" src="{{ asset('videos/cv.mp4') }}" controls class="w-100 mt-3"></video>
+    </section>
+
+    <section>
+        <h2>Qui je suis</h2>
+        <p>Étudiant en 1re année de BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, à l'IUT de Roanne. [Complète en 2 ou 3 phrases]</p>
+    </section>
+
+    <section>
+        <h2>Mon objectif</h2>
+        <p>Une alternance d'administrateur réseaux &amp; sécurité à Lyon, dès septembre 2027, pour aller ensuite vers le Cloud Security.</p>
+    </section>
+
+    <section>
+        <h2>Visiter l'hôtel</h2>
+        <p>Compétences au 1er étage, loisirs au 2e, CV au 3e, labs au 4e.</p>
+    </section>
 {% endblock %}

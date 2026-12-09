@@ -1,9 +1,25 @@
 {% extends 'base.html.twig' %}
 
 {% block lang %}en{% endblock %}
-
-{% block title %}CV{% endblock %}
+{% block title %}Find out more{% endblock %}
 
 {% block body %}
-    <h1>3e étage : CV</h1>
+    <h1>2nd floor · Find out more</h1>
+
+    <section>
+        <h2>Sport</h2>
+        <img src="{{ asset('images/sport.jpg') }}" alt="[Décris la photo]" class="img-fluid rounded">
+        <p>[Calisthenics, running… what it brings you]</p>
+    </section>
+
+    <section>
+        <h2>Travel</h2>
+        <img src="{{ asset('images/voyage.jpg') }}" alt="[Décris la photo]" class="img-fluid rounded">
+        <p>[A trip or a bivouac you remember]</p>
+    </section>
+
+    <section>
+        <h2>Cybersecurity labs</h2>
+        <p>[TryHackMe, home lab: why you do it outside class]</p>
+    </section>
 {% endblock %}

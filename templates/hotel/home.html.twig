@@ -1,9 +1,30 @@
 {% extends 'base.html.twig' %}
 
 {% block lang %}en{% endblock %}
-
-{% block title %}CV{% endblock %}
+{% block title %}Welcome{% endblock %}
 
 {% block body %}
-    <h1>3e étage : CV</h1>
+    <h1>Welcome to Mehdy's Hotel</h1>
+
+    {# Façade : les montgolfières et l'hôtel viendront en CSS #}
+    <section class="facade">
+        <h2>The hotel</h2>
+        <p class="banderole">BUT R&amp;T · Cybersecurity · Looking for an apprenticeship (Sept 2027)</p>
+        <a href="{{ path('app_presentation') }}" class="btn btn-warning">Enter the hotel</a>
+    </section>
+
+    <section>
+        <h2>About me</h2>
+        <p><strong>Mehdy BOUAOUZ</strong> · TP group B2</p>
+        <p>[Ta phrase de présentation, en anglais]</p>
+    </section>
+
+    {# Container Bootswatch demandé par le cahier des charges #}
+    <section class="card border-primary mb-3">
+        <h2 class="card-header h5">Find out more</h2>
+        <div class="card-body">
+            <p class="card-text">My hobbies, passions and projects are waiting on the 2nd floor.</p>
+            <a href="{{ path('app_more') }}" class="btn btn-primary">Take the lift</a>
+        </div>
+    </section>
 {% endblock %}
