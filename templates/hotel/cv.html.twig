@@ -3,5 +3,62 @@
 {% block title %}CV{% endblock %}
 
 {% block body %}
-    <h1>3e étage : CV</h1>
+    {# En-tête : le poste de rêve demandé par le cahier des charges #}
+    <h1>Cloud Security Engineer</h1>
+    <p class="lead">Alternance recherchée : administrateur réseaux &amp; sécurité, Lyon, septembre 2027</p>
+
+    <div class="row">
+        {# Colonne de gauche : le CV #}
+        <div class="col-lg-8">
+            <section class="mb-4">
+                <h2>Formations</h2>
+                <ul>
+                    <li><strong>2026 – en cours</strong> · BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, IUT de Roanne</li>
+                    <li><strong>[ANNÉE]</strong> · Baccalauréat général, spécialités maths, physique, SVT, lycée Alain Borne</li>
+                </ul>
+            </section>
+
+            <section class="mb-4">
+                <h2>Expériences professionnelles</h2>
+                <ul>
+                    <li><strong>[DATES]</strong> · Équipier polyvalent, McDonald's (intérim)</li>
+                    <li><strong>[DATES]</strong> · Employé polyvalent, Autogrill</li>
+                </ul>
+            </section>
+
+            <section class="mb-4">
+                <h2>Compétences</h2>
+                <ul>
+                    <li>Réseaux : adressage IP, réseaux locaux, Wi-Fi</li>
+                    <li>Systèmes : Linux (Ubuntu), VirtualBox, Bash</li>
+                    <li>Programmation : Python, C, HTML/CSS, Symfony</li>
+                    <li>Cybersécurité : Splunk, TryHackMe</li>
+                    <li>Langues : français, anglais [NIVEAU]</li>
+                </ul>
+            </section>
+        </div>
+
+        {# Colonne de droite : le formulaire (sans base de données) #}
+        <div class="col-lg-4">
+            <section class="card border-primary">
+                <h2 class="card-header h5">Télécharger mon CV</h2>
+                <div class="card-body">
+                    {# Le navigateur vérifie les champs, puis ouvre le PDF #}
+                    <form action="{{ asset('files/cv.pdf') }}" method="get">
+                        <label for="nom" class="form-label">Nom</label>
+                        <input type="text" id="nom" name="nom" class="form-control mb-2" required>
+
+                        <label for="mail" class="form-label">E-mail</label>
+                        <input type="email" id="mail" name="mail" class="form-control mb-2" required>
+
+                        <label for="entreprise" class="form-label">Entreprise</label>
+                        <input type="text" id="entreprise" name="entreprise" class="form-control mb-3">
+
+                        <button type="submit" class="btn btn-primary w-100">Ouvrir le CV (PDF)</button>
+                    </form>
+                    <p class="small mt-2 mb-0">Aucune donnée n'est conservée.</p>
+                </div>
+            </section>
+        </div>
+    </div>
 {% endblock %}
