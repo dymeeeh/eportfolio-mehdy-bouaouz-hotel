@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Aile {{ aile.code }}{% endblock %}
+
+{% block body %}
+    <h1>1er étage · Aile {{ aile.code }}</h1>
+    <p class="lead">{{ aile.titre }} · {{ aile.niveau }}</p>
+
+    {# Une section par AC ; l'id sert d'ancre (ex. /competences/rt1#AC11.05) #}
+    {% for ac in aile.acs %}
+        <section id="{{ ac.code }}" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">{{ ac.code }} · {{ ac.intitule }}</h2>
+
+                {% if ac.niveau %}
+                    <span class="badge bg-success">Auto-évaluation : {{ ac.niveau }}/4</span>
+                {% else %}
+                    <span class="badge bg-secondary">Auto-évaluation à venir</span>
+                {% endif %}
+
+                <h3 class="h5 mt-3">Preuve</h3>
+                {% if ac.preuve %}
+                    <p>{{ ac.preuve }}</p>
+                    {% if ac.image %}
+                        {# ~ colle deux textes : le dossier + le nom du fichier #}
+                        <img src="{{ asset('images/preuves/' ~ ac.image) }}" alt="Preuve de l’{{ ac.code }}" class="img-fluid rounded">
+                    {% endif %}
+                {% else %}
+                    <p>Preuve à venir.</p>
+                {% endif %}
+
+                <h3 class="h5 mt-3">Analyse réflexive (Gibbs)</h3>
+                {% if ac.gibbs %}
+                    <ol>
+                        <li><strong>Description :</strong> {{ ac.gibbs.description }}</li>
+                        <li><strong>Ressenti :</strong> {{ ac.gibbs.ressenti }}</li>
+                        <li><strong>Évaluation :</strong> {{ ac.gibbs.evaluation }}</li>
+                        <li><strong>Analyse :</strong> {{ ac.gibbs.analyse }}</li>
+                        <li><strong>Conclusion :</strong> {{ ac.gibbs.conclusion }}</li>
+                        <li><strong>Plan d’action :</strong> {{ ac.gibbs.plan }}</li>
+                    </ol>
+                {% else %}
+                    <p>Analyse en cours de rédaction.</p>
+                {% endif %}
+            </div>
+        </section>
+    {% endfor %}
+
+    <a href="{{ path('app_competences') }}">← Retour au couloir des compétences</a>
+{% endblock %}

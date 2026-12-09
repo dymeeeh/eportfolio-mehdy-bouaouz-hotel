@@ -1,7 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CV{% endblock %}
+{% block title %}Compétences{% endblock %}
 
 {% block body %}
-    <h1>3e étage : CV</h1>
+    <h1>1er étage · Compétences</h1>
+    <p class="lead">Trois ailes, une par compétence du BUT. Chaque chambre est un apprentissage critique, avec sa preuve et mon analyse.</p>
+
+    <div class="row">
+        {% for aile in ailes %}
+            <section class="col-md-4 mb-4">
+                <div class="card h-100 border-warning">
+                    <div class="card-body">
+                        <h2 class="h4">Aile {{ aile.code }}</h2>
+                        <p>{{ aile.titre }}</p>
+                        {# |length compte les éléments du tableau #}
+                        <p class="small">{{ aile.acs|length }} apprentissages critiques</p>
+                        <a href="{{ path(aile.route) }}" class="btn btn-warning">Entrer dans l’aile</a>
+                    </div>
+                </div>
+            </section>
+        {% endfor %}
+    </div>
 {% endblock %}
