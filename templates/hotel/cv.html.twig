@@ -3,60 +3,62 @@
 {% block title %}CV{% endblock %}
 
 {% block body %}
-    {# En-tête : le poste de rêve demandé par le cahier des charges #}
     <h1>Cloud Security Engineer</h1>
-    <p class="lead">Alternance recherchée : administrateur réseaux &amp; sécurité, Lyon, septembre 2027</p>
+    <p class="lead">Recherche une alternance systèmes, sécurité &amp; cloud · Lyon · septembre 2027</p>
 
     <div class="row">
-        {# Colonne de gauche : le CV #}
         <div class="col-lg-8">
+
             <section class="mb-4">
                 <h2>Formations</h2>
                 <ul>
-                    <li><strong>2026 – en cours</strong> · BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, IUT de Roanne</li>
-                    <li><strong>[ANNÉE]</strong> · Baccalauréat général, spécialités maths, physique, SVT, lycée Alain Borne</li>
+                    <li><strong>[DATES]</strong> · BUT Réseaux &amp; Télécommunications, parcours Cybersécurité · IUT de Roanne</li>
+                    <li><strong>[ANNÉE]</strong> · Baccalauréat général (mathématiques, physique, SVT) · Lycée Alain Borne, Montélimar</li>
                 </ul>
             </section>
 
             <section class="mb-4">
                 <h2>Expériences professionnelles</h2>
                 <ul>
-                    <li><strong>[DATES]</strong> · Équipier polyvalent, McDonald's (intérim)</li>
-                    <li><strong>[DATES]</strong> · Employé polyvalent, Autogrill</li>
+                    <li><strong>[DATES]</strong> · [Poste] · [Entreprise] : [ce que tu faisais en une ligne]</li>
+                    <li><strong>[DATES]</strong> · [Poste] · [Entreprise] : [ce que tu faisais en une ligne]</li>
                 </ul>
             </section>
 
             <section class="mb-4">
                 <h2>Compétences</h2>
                 <ul>
-                    <li>Réseaux : adressage IP, réseaux locaux, Wi-Fi</li>
-                    <li>Systèmes : Linux (Ubuntu), VirtualBox, Bash</li>
-                    <li>Programmation : Python, C, HTML/CSS, Symfony</li>
-                    <li>Cybersécurité : Splunk, TryHackMe</li>
-                    <li>Langues : français, anglais [NIVEAU]</li>
+                    <li><strong>Réseau :</strong> [NIVEAU] · adressage IP, VLAN, configuration de switchs et routeurs</li>
+                    <li><strong>Systèmes :</strong> [NIVEAU] · Linux (ligne de commande), Windows, virtualisation</li>
+                    <li><strong>Développement :</strong> [NIVEAU] · Python, HTML/CSS, PHP/Symfony</li>
+                    <li><strong>Cloud &amp; sécurité :</strong> [NIVEAU] · Splunk, AWS (en cours), TryHackMe</li>
+                    <li><strong>Langues :</strong> anglais [NIVEAU]</li>
                 </ul>
             </section>
+
         </div>
 
-        {# Colonne de droite : le formulaire (sans base de données) #}
         <div class="col-lg-4">
-            <section class="card border-primary">
-                <h2 class="card-header h5">Télécharger mon CV</h2>
+            <section class="card mb-4">
+                <h2 class="card-header h4">Télécharger mon CV</h2>
                 <div class="card-body">
-                    {# Le navigateur vérifie les champs, puis ouvre le PDF #}
+                    {# Le formulaire ne stocke rien : il ouvre simplement le PDF #}
                     <form action="{{ asset('files/cv.pdf') }}" method="get">
-                        <label for="nom" class="form-label">Nom</label>
-                        <input type="text" id="nom" name="nom" class="form-control mb-2" required>
-
-                        <label for="mail" class="form-label">E-mail</label>
-                        <input type="email" id="mail" name="mail" class="form-control mb-2" required>
-
-                        <label for="entreprise" class="form-label">Entreprise</label>
-                        <input type="text" id="entreprise" name="entreprise" class="form-control mb-3">
-
-                        <button type="submit" class="btn btn-primary w-100">Ouvrir le CV (PDF)</button>
+                        <div class="mb-3">
+                            <label for="nom" class="form-label">Nom</label>
+                            <input type="text" id="nom" name="nom" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mail" class="form-label">E-mail</label>
+                            <input type="email" id="mail" name="mail" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="entreprise" class="form-label">Entreprise</label>
+                            <input type="text" id="entreprise" name="entreprise" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Voir le CV</button>
                     </form>
-                    <p class="small mt-2 mb-0">Aucune donnée n'est conservée.</p>
+                    <p class="small text-muted mt-2 mb-0">Aucune donnée n’est conservée.</p>
                 </div>
             </section>
         </div>

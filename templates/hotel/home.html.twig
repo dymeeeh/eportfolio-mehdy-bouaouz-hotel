@@ -1,30 +1,32 @@
 {% extends 'base.html.twig' %}
 
+{# La page d'accueil est en anglais : on change la langue de la page #}
 {% block lang %}en{% endblock %}
+
 {% block title %}Welcome{% endblock %}
 
 {% block body %}
     <h1>Welcome to Mehdy's Hotel</h1>
 
-    {# Façade : les montgolfières et l'hôtel viendront en CSS #}
-    <section class="facade">
-        <h2>The hotel</h2>
-        <p class="banderole">BUT R&amp;T · Cybersecurity · Looking for an apprenticeship (Sept 2027)</p>
-        <a href="{{ path('app_presentation') }}" class="btn btn-warning">Enter the hotel</a>
+    <section class="facade card mb-4">
+        <div class="card-body text-center">
+            <h2>The hotel</h2>
+            <p class="banderole">BUT R&amp;T · Cybersecurity · Looking for a systems, security &amp; cloud apprenticeship (Lyon, Sept 2027)</p>
+            <a href="{{ path('app_presentation') }}" class="btn btn-primary btn-lg">Enter the hotel</a>
+        </div>
     </section>
 
-    <section>
+    <section class="mb-4">
         <h2>About me</h2>
         <p><strong>Mehdy BOUAOUZ</strong> · TP group B2</p>
-        <p>[Ta phrase de présentation, en anglais]</p>
+        <p>[Your pitch in 2–3 sentences: who you are, what you are learning, what you are looking for.]</p>
     </section>
 
-    {# Container Bootswatch demandé par le cahier des charges #}
-    <section class="card border-primary mb-3">
-        <h2 class="card-header h5">Find out more</h2>
+    <section class="card mb-4">
+        <h2 class="card-header h4">Find out more</h2>
         <div class="card-body">
-            <p class="card-text">My hobbies, passions and projects are waiting on the 2nd floor.</p>
-            <a href="{{ path('app_more') }}" class="btn btn-primary">Take the lift</a>
+            <p>Sport, travel and my cybersecurity labs: discover what I do outside of class.</p>
+            <a href="{{ path('app_more') }}" class="btn btn-outline-light">Find out more</a>
         </div>
     </section>
 {% endblock %}
