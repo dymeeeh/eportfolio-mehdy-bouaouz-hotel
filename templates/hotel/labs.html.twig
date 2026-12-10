@@ -1,7 +1,56 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CV{% endblock %}
+{% block title %}Labs perso{% endblock %}
 
 {% block body %}
-    <h1>3e étage : CV</h1>
+    <h1>4e étage · Labs perso</h1>
+    <p class="lead">Ce que je construis en autonomie pour devenir Cloud Security Engineer.</p>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">SOC Home Lab <span class="badge bg-warning text-dark">en cours</span></h2>
+            <p><strong>Outils :</strong> VirtualBox, Ubuntu Server, Splunk, Sysmon, Kali Linux</p>
+            <p>Un laboratoire virtualisé pour apprendre à détecter des attaques. Le serveur Splunk (SIEM) est installé sur Ubuntu. Prochaines étapes : un poste Windows surveillé avec Sysmon, une machine d’attaque Kali, puis deux règles de détection (scan Nmap et brute force).</p>
+            {# target="_blank" ouvre le lien dans un nouvel onglet #}
+            <a href="https://github.com/dymeeeh/soc-home-lab_personelle_mehdy" target="_blank" rel="noopener" class="btn btn-primary">Voir le projet sur GitHub</a>
+        </div>
+    </section>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">Projets cloud à venir</h2>
+            <ul>
+                <li><strong>aws-secure-baseline-terraform</strong> (janvier 2027) : une base AWS sécurisée, déployée avec Terraform et vérifiée automatiquement à chaque modification.</li>
+                <li><strong>aws-cloud-detection-lab</strong> (janvier 2027) : simuler des attaques sur AWS et les détecter dans Splunk à partir des logs CloudTrail.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">TryHackMe</h2>
+            <p>Je m’entraîne sur TryHackMe, une plateforme de cybersécurité où chaque « room » est un exercice pratique.</p>
+            <p>Parcours en cours : DevSecOps et Security Engineer (infrastructure as code, IAM, pipelines, cloud). Ligue Platine, top 20 % du classement, 43 jours de série maximum.</p>
+            <a href="https://tryhackme.com/p/MehdyBouaouz" target="_blank" rel="noopener" class="btn btn-primary">Voir mon profil TryHackMe</a>
+        </div>
+    </section>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">GitHub</h2>
+            <p>Tous mes projets sont versionnés et documentés sur GitHub, y compris ce site.</p>
+            <a href="https://github.com/dymeeeh" target="_blank" rel="noopener" class="btn btn-primary">Voir mon GitHub</a>
+        </div>
+    </section>
+
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">Certifications</h2>
+            <ul>
+                <li>Cisco · Introduction to Cybersecurity (badge obtenu)</li>
+                <li>AWS Cloud Practitioner CLF-C02 (en préparation)</li>
+                <li>HashiCorp Terraform Associate (prévue en 2027)</li>
+            </ul>
+        </div>
+    </section>
 {% endblock %}
