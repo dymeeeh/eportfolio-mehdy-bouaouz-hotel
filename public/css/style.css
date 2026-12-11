@@ -1,108 +1,562 @@
-/* Police pixel pour les titres (thème jeu vidéo) */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+/* ===== Polices : pixel pour les titres, élégante pour les sous-titres ===== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&display=swap');
 
-h1,
-.navbar-brand {
-    font-family: 'Press Start 2P', monospace;
-    line-height: 1.5;
+/* ===== Couleurs de l'hôtel de nuit (variables CSS) ===== */
+:root {
+    --nuit: #1c1833;       /* fond */
+    --violet: #2a2347;     /* cartes */
+    --violet-clair: #3b2f5c;
+    --bordure: #4d3f70;
+    --ambre: #f5b65c;      /* lumière des fenêtres */
+    --ambre-clair: #ffd58f;
+    --or: #e0a94e;
+    --or-fonce: #9a6e2c;
+    --texte: #ece4f4;
+    --texte-doux: #c3b6da;
+}
+
+/* Ciel de fin de journée, fixe derrière toute la page */
+html {
+    background: #1c1833;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(#17132b, #251d42 40%, #3a2648);
+    color: var(--texte);
+    font-family: 'Lato', sans-serif;
 }
 
 h1 {
-    font-size: 1.6rem;
-    color: #f0ad4e;
-    margin-bottom: 1.5rem;
-}
-
-/* Façade : ciel de nuit en dégradé, contenu centré */
-.facade {
-    background: linear-gradient(#1e3c72, #5b8bd4);
-    border: 4px solid #f0ad4e;
-    padding: 1.5rem;
-    text-align: center;
-    overflow: hidden;
-}
-
-.facade h2 {
     font-family: 'Press Start 2P', monospace;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: var(--ambre);
+    text-transform: none; /* la police pixel n'a pas les majuscules accentuées */
+    text-shadow: 0 0 12px rgba(245, 182, 92, 0.35);
+    margin-bottom: 1.2rem;
 }
 
-/* Scène : les montgolfières se placent par-dessus la façade */
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ambre-clair);
+}
+
+a {
+    color: var(--ambre);
+}
+
+a:hover {
+    color: var(--ambre-clair);
+}
+
+.lead {
+    color: var(--texte-doux);
+}
+
+.text-muted {
+    color: var(--texte-doux) !important;
+}
+
+/* ===== En-tête : l'enseigne de l'hôtel ===== */
+.enseigne {
+    background: #120f22;
+    border-bottom: 3px solid var(--or);
+}
+
+.marque {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.95rem;
+    color: var(--ambre);
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(245, 182, 92, 0.5);
+}
+
+.marque:hover {
+    color: var(--ambre-clair);
+}
+
+/* ===== Panneau d'ascenseur (la navigation) ===== */
+.ascenseur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0.8rem;
+    background: linear-gradient(#d9b56e, #9a7432);
+    border: 2px solid #6b4f17;
+    border-radius: 8px;
+}
+
+.indicateur {
+    display: inline-block;
+    min-width: 3.4rem;
+    margin-top: 0.4rem;
+    padding: 0.5rem;
+    background: #0d0a14;
+    color: #ff9d2e;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.etage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 4.6rem;
+    text-decoration: none;
+}
+
+/* Bouton rond en laiton */
+.etage-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1cf, #c9a043 60%, #6b4f17);
+    border: 2px solid #4f3a12;
+    color: #1c1410;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: box-shadow 0.2s;
+}
+
+.etage-nom {
+    margin-top: 2px;
+    color: #1c1410;
+    font-size: 0.7rem;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.etage:hover .etage-btn {
+    box-shadow: 0 0 8px #fff3c4;
+}
+
+/* Bouton de l'étage actuel : allumé */
+.etage.actif .etage-btn {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #ffd76a 50%, #e0a020);
+    box-shadow: 0 0 12px #ffd76a;
+}
+
+.etage.actif .etage-nom {
+    font-weight: 700;
+}
+
+/* ===== Portes d'ascenseur qui s'ouvrent au chargement ===== */
+.portes {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    pointer-events: none; /* on peut cliquer à travers */
+}
+
+.porte {
+    flex: 1;
+    background: linear-gradient(90deg, #8a744c, #d9c79c 50%, #8a744c);
+    animation-duration: 0.8s;
+    animation-delay: 0.25s;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+.porte-gauche {
+    border-right: 2px solid #5a4a2e;
+    animation-name: ouvre-gauche;
+}
+
+.porte-droite {
+    border-left: 2px solid #5a4a2e;
+    animation-name: ouvre-droite;
+}
+
+@keyframes ouvre-gauche {
+    to { transform: translateX(-100%); }
+}
+
+@keyframes ouvre-droite {
+    to { transform: translateX(100%); }
+}
+
+/* Si l'utilisateur a désactivé les animations dans son système */
+@media (prefers-reduced-motion: reduce) {
+    .portes { display: none; }
+}
+
+/* ===== Cartes et boutons ===== */
+.card {
+    background: var(--violet);
+    color: var(--texte);
+    border: 1px solid var(--bordure);
+    border-radius: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.card .card-header {
+    background: var(--violet-clair);
+    color: var(--ambre-clair);
+    border-bottom: 2px solid var(--or);
+    border-radius: 0;
+}
+
+/* Titre placé à l'intérieur d'un en-tête de carte */
+.card .card-header h2 {
+    color: var(--ambre-clair);
+}
+
+.btn {
+    border-radius: 0;
+}
+
+.btn-primary {
+    background: var(--ambre);
+    border-color: var(--ambre);
+    color: #1c1410;
+    font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--ambre-clair);
+    border-color: var(--ambre-clair);
+    color: #1c1410;
+}
+
+.btn-outline-light {
+    color: var(--ambre);
+    border-color: var(--ambre);
+}
+
+.btn-outline-light:hover {
+    background: var(--ambre);
+    color: #1c1410;
+}
+
+footer {
+    border-top: 1px solid var(--or-fonce);
+    color: var(--texte-doux);
+}
+
+/* Toutes les illustrations pixel gardent des pixels nets */
+.pixel {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+}
+
+/* Petite plaque dorée au-dessus du titre : où l'on est dans l'hôtel */
+.etage-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.7rem;
+    background: var(--or);
+    color: #1c1410;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Bandeau du couloir en haut de chaque étage */
+.bandeau {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 3px solid var(--or-fonce);
+}
+
+/* ===== Façade (page d'accueil) ===== */
+.facade {
+    text-align: center;
+}
+
 .scene {
     position: relative;
-    max-width: 720px;
-    margin: 0 auto 1rem;
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    border: 3px solid var(--or-fonce);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 .facade-img {
     display: block;
     width: 100%;
-    image-rendering: pixelated; /* garde les pixels nets */
+    image-rendering: pixelated;
     transition: filter 0.3s;
 }
 
-/* La façade s'éclaire au survol */
+/* La façade s'illumine au survol */
 .scene a:hover .facade-img {
-    filter: brightness(1.2);
+    filter: brightness(1.15);
 }
 
-/* Montgolfières qui flottent */
+/* Montgolfières qui flottent dans le ciel */
 .ballon {
     position: absolute;
+    z-index: 1;
     image-rendering: pixelated;
     animation: vol 6s ease-in-out infinite;
 }
 
 .ballon-1 {
-    width: 12%;
-    left: 4%;
+    width: 7%;
+    left: 5%;
     top: 4%;
 }
 
 .ballon-2 {
-    width: 9%;
+    width: 5.5%;
     right: 6%;
-    top: 14%;
-    animation-delay: -3s; /* décalée pour ne pas bouger en même temps */
+    top: 10%;
+    animation-delay: -3s;
 }
 
 @keyframes vol {
     0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-15px); }
+    50%      { transform: translateY(-12px); }
 }
 
-/* Banderole qui flotte */
+/* Le majordome devant la porte */
+.majordome {
+    position: absolute;
+    z-index: 1;
+    left: 54%;
+    bottom: 16.5%;
+    width: 7%;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.majordome img {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+}
+
+.majordome:hover img {
+    filter: drop-shadow(0 0 4px var(--ambre-clair));
+}
+
+/* Bulle « Need help? » au-dessus du majordome */
+.bulle {
+    position: absolute;
+    bottom: 75%;
+    left: 105%;
+    white-space: nowrap;
+    padding: 0.2rem 0.5rem;
+    background: var(--nuit);
+    color: var(--ambre);
+    border: 2px solid var(--ambre);
+    font-size: 0.7rem;
+    font-weight: 700;
+    animation: rebond 2s ease-in-out infinite;
+}
+
+@keyframes rebond {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+/* Banderole : comme l'enseigne bleue de l'hôtel */
 .banderole {
     display: inline-block;
-    background: #c0392b;
-    color: #fff;
     padding: 0.6rem 1.5rem;
-    border: 3px solid #fff;
-    font-weight: bold;
+    background: #26335e;
+    color: #ffffff;
+    border: 3px solid var(--or);
+    font-weight: 700;
     animation: flotte 3s ease-in-out infinite;
 }
 
 @keyframes flotte {
     0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50%      { transform: translateY(-6px) rotate(1deg); }
+    50%      { transform: translateY(-5px) rotate(1deg); }
 }
 
-/* Cartes : montent légèrement au survol */
-.card {
+/* ===== Hall (RDC) ===== */
+.scene-hall {
+    position: relative;
+    border: 3px solid var(--or-fonce);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Statue posée sur le tapis rouge, au centre du hall */
+.statue {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 12.5%;
+    transform: translateX(-50%);
+}
+
+.statue:hover img {
+    filter: drop-shadow(0 0 6px var(--ambre-clair)) brightness(1.1);
+}
+
+/* Cadre doré autour de la vidéo et des photos, comme un tableau */
+.cadre-dore {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px;
+    background: linear-gradient(135deg, #f3d27a, #b8862b 30%, #f3d27a 55%, #8a6a22);
+    box-shadow: inset 0 0 0 3px #6b4f17, 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.cadre-dore video,
+.cadre-dore img {
+    display: block;
+    width: 100%;
+    background: #0d0a14;
+    border: 3px solid #6b4f17;
+}
+
+/* Tableau des étages en bois */
+.tableau-etages {
+    padding: 1.5rem;
+    background: #2b1d1a;
+    border: 3px solid var(--or);
+    color: #f3e6c4;
+}
+
+.tableau-etages h2 {
+    color: var(--or);
+}
+
+.tableau-etages ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tableau-etages li {
+    margin: 0.6rem 0;
+}
+
+.tableau-etages a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #f3e6c4;
+    text-decoration: none;
+}
+
+.tableau-etages a:hover {
+    color: var(--ambre-clair);
+}
+
+/* ===== 1er étage : chaque aile est une porte en bois ===== */
+.porte-aile {
+    position: relative;
+    display: block;
+    height: 100%;
+    min-height: 280px;
+    padding: 3.5rem 3rem 1.5rem 1.4rem;
+    background: #4a2a28;
+    color: #f3e6c4;
+    text-decoration: none;
+    border: 6px solid var(--or);
+    box-shadow: inset 0 0 0 10px #3a201f, inset 0 0 0 12px #5e3a34;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.card:hover {
+.porte-aile:hover {
+    color: #f3e6c4;
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: inset 0 0 0 10px #3a201f, inset 0 0 0 12px #5e3a34, 0 0 24px rgba(245, 182, 92, 0.35);
 }
 
-/* Boutons carrés, façon jeu vidéo */
-.btn {
-    border-radius: 0;
+.porte-aile h2 {
+    color: var(--ambre-clair);
 }
 
-/* Les images ne dépassent jamais de l'écran */
+/* Plaque de numéro en haut de la porte */
+.plaque {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.6rem;
+    background: var(--or);
+    color: #1c1410;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+}
+
+/* Poignée dorée */
+.poignee {
+    position: absolute;
+    right: 22px;
+    top: 55%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffd76a;
+    box-shadow: 0 0 6px #ffd76a;
+}
+
+/* ===== Feuille de papier (CV, mentions) ===== */
+.papier {
+    padding: 2rem;
+    background: var(--violet);
+    border: 1px solid var(--bordure);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Concierge ===== */
+.concierge-btn {
+    z-index: 1040;
+    background: var(--ambre);
+    color: #1c1410;
+    border: 2px solid var(--or-fonce);
+    font-weight: 700;
+}
+
+.concierge-btn:hover {
+    background: var(--ambre-clair);
+}
+
+.concierge-btn img {
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.offcanvas {
+    background: var(--violet);
+    color: var(--texte);
+}
+
+.offcanvas-header {
+    gap: 0.6rem;
+    background: #120f22;
+    border-bottom: 3px solid var(--or);
+}
+
+.offcanvas-header h2 {
+    color: var(--ambre);
+    margin: 0 auto 0 0;
+}
+
+.concierge-portrait {
+    height: 48px;
+    image-rendering: pixelated;
+}
+
+/* ===== Divers ===== */
 img {
     max-width: 100%;
     height: auto;
@@ -110,6 +564,7 @@ img {
 
 /* Téléphone : titres plus petits */
 @media (max-width: 576px) {
-    h1 { font-size: 1.1rem; }
-    .navbar-brand { font-size: 0.9rem; }
+    h1 { font-size: 1rem; }
+    .etage { width: 3.6rem; }
+    .etage-nom { font-size: 0.6rem; }
 }

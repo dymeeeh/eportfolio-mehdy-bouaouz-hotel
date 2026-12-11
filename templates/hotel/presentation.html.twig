@@ -2,38 +2,61 @@
 
 {% block title %}Présentation{% endblock %}
 
+{# Au rez-de-chaussée, le hall remplace le bandeau du couloir #}
+{% block bandeau %}{% endblock %}
+
 {% block body %}
-    <h1>Rez-de-chaussée · Présentation</h1>
-
-    <section class="mb-4 text-center">
-        <h2>La statue du hall</h2>
-        <p>Cliquez sur la statue pour lancer ma vidéo de présentation.</p>
-        {# Le lien #video fait descendre la page jusqu'à la vidéo #}
-        <a href="#video">
-            <img src="{{ asset('images/statue.png') }}" alt="Statue pixel de Mehdy dans le hall de l’hôtel" class="img-fluid mb-3" style="max-height: 300px;">
-        </a>
-        <video id="video" src="{{ asset('videos/cv.mp4') }}" controls class="w-100 rounded">
-            Votre navigateur ne peut pas lire cette vidéo.
-        </video>
-    </section>
+    <p class="etage-label">Rez-de-chaussée · Le hall</p>
+    <h1>Présentation</h1>
 
     <section class="mb-4">
-        <h2>Qui je suis</h2>
-        <p>Je m’appelle Mehdy Bouaouz, j’ai 20 ans et je suis en 1re année de BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, à l’IUT de Roanne. Je viens de la Drôme, j’ai un bac général maths, physique et SVT, et j’ai travaillé en parallèle de mes études, notamment chez McDonald’s et Autogrill.</p>
+        <h2 class="visually-hidden">Le hall de l’hôtel</h2>
+        <div class="scene-hall">
+            <img src="{{ asset('images/hotel/hall.svg') }}" alt="Hall de l’hôtel : Alfred à la réception, lustres et ascenseur" class="pixel">
+            {# La statue est un lien vers la vidéo, plus bas dans la page #}
+            <a href="#video" class="statue">
+                <img src="{{ asset('images/hotel/statue.svg') }}" alt="Statue de Mehdy : voir ma vidéo de présentation" class="pixel">
+            </a>
+        </div>
+        <p class="text-center small mt-2">Cliquez sur la statue pour voir ma vidéo de présentation.</p>
     </section>
 
-    <section class="mb-4">
-        <h2>Mon objectif</h2>
-        <p>Je veux devenir <strong>Cloud Security Engineer</strong>. Pour y arriver, je cherche une alternance systèmes, sécurité &amp; cloud à Lyon dès septembre 2027, puis je vise une école d’ingénieurs en apprentissage. En dehors des cours, je construis un home lab de détection avec Splunk et je prépare des projets AWS avec Terraform.</p>
+    <section class="mb-5 text-center">
+        <h2>Ma vidéo de présentation</h2>
+        {# Le cadre doré entoure la vidéo comme un tableau #}
+        <div class="cadre-dore">
+            <video id="video" src="{{ asset('videos/cv.mp4') }}" controls>
+                Votre navigateur ne peut pas lire cette vidéo.
+            </video>
+        </div>
     </section>
 
-    <section class="mb-4">
-        <h2>Visiter l’hôtel</h2>
+    <div class="row g-4 mb-4">
+        <section class="col-md-6">
+            <div class="card h-100">
+                <h2 class="card-header h5">Qui je suis</h2>
+                <div class="card-body">
+                    <p>Je m’appelle Mehdy Bouaouz, j’ai 20 ans et je suis en 1re année de BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, à l’IUT de Roanne. Je viens de la Drôme, j’ai un bac général maths, physique et SVT, et j’ai travaillé chaque été en parallèle de mes études.</p>
+                </div>
+            </div>
+        </section>
+        <section class="col-md-6">
+            <div class="card h-100">
+                <h2 class="card-header h5">Mon objectif</h2>
+                <div class="card-body">
+                    <p>Devenir <strong>Cloud Security Engineer</strong>. Je cherche une alternance systèmes, sécurité &amp; cloud à Lyon dès septembre 2027, puis une école d’ingénieurs en apprentissage. En dehors des cours, je construis un home lab de détection avec Splunk et je prépare des projets AWS avec Terraform.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="tableau-etages">
+        <h2>Plan de l’hôtel</h2>
         <ul>
-            <li><a href="{{ path('app_competences') }}">1er étage · Compétences</a> : mes preuves pour chaque apprentissage du BUT</li>
-            <li><a href="{{ path('app_more') }}">2e étage · Find out more</a> : sport et voyages</li>
-            <li><a href="{{ path('app_cv') }}">3e étage · CV</a> : mon parcours et mon CV en PDF</li>
-            <li><a href="{{ path('app_labs') }}">4e étage · Labs</a> : mes projets cybersécurité et cloud</li>
+            <li><a href="{{ path('app_competences') }}"><span class="etage-btn">1</span> Compétences : mes preuves pour chaque apprentissage du BUT</a></li>
+            <li><a href="{{ path('app_more') }}"><span class="etage-btn">2</span> Find out more : sport et voyages</a></li>
+            <li><a href="{{ path('app_cv') }}"><span class="etage-btn">3</span> CV : mon parcours et mon CV en PDF</a></li>
+            <li><a href="{{ path('app_labs') }}"><span class="etage-btn">4</span> Labs : mes projets cybersécurité et cloud</a></li>
         </ul>
     </section>
 {% endblock %}

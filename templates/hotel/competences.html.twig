@@ -3,21 +3,21 @@
 {% block title %}Compétences{% endblock %}
 
 {% block body %}
-    <h1>1er étage · Compétences</h1>
+    <p class="etage-label">1er étage · Le couloir des compétences</p>
+    <h1>Compétences</h1>
     <p class="lead">Trois ailes, une par compétence du BUT. Chaque chambre est un apprentissage critique, avec sa preuve et mon analyse.</p>
 
-    <div class="row">
+    <div class="row g-4">
+        {# Une porte par aile, générée à partir du tableau envoyé par le contrôleur #}
         {% for aile in ailes %}
-            <section class="col-md-4 mb-4">
-                <div class="card h-100 border-warning">
-                    <div class="card-body">
-                        <h2 class="h4">Aile {{ aile.code }}</h2>
-                        <p>{{ aile.titre }}</p>
-                        {# |length compte les éléments du tableau #}
-                        <p class="small">{{ aile.acs|length }} apprentissages critiques</p>
-                        <a href="{{ path(aile.route) }}" class="btn btn-warning">Entrer dans l’aile</a>
-                    </div>
-                </div>
+            <section class="col-md-4">
+                <a href="{{ path(aile.route) }}" class="porte-aile">
+                    <span class="plaque">{{ aile.code }}</span>
+                    <h2 class="h5">Aile {{ aile.code }}</h2>
+                    <p>{{ aile.titre }}</p>
+                    <p class="small">{{ aile.acs|length }} chambres · apprentissages critiques</p>
+                    <span class="poignee"></span>
+                </a>
             </section>
         {% endfor %}
     </div>

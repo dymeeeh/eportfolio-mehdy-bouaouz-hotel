@@ -4,53 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Accueil{% endblock %} · Mehdy Bouaouz</title>
-    <link rel="stylesheet" href="https://bootswatch.com/5/darkly/bootstrap.min.css">
+    <link rel="stylesheet" href="https://bootswatch.com/5/superhero/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-            <div class="container">
-                <a class="navbar-brand" href="{{ path('app_home') }}">Hôtel Mehdy</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="{{ path('app_presentation') }}">RDC · Présentation</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ path('app_competences') }}">1er · Compétences</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ path('app_more') }}">2e · Find out more</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ path('app_cv') }}">3e · CV</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ path('app_labs') }}">4e · Labs</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+<body class="{% block body_class %}interieur{% endblock %}">
+    {# Nom de la route actuelle : sert à allumer le bon bouton de l'ascenseur #}
+    {% set route = app.request.attributes.get('_route') %}
+    {% set etage = 'HALL' %}
+    {% if route == 'app_presentation' %}
+        {% set etage = 'RDC' %}
+    {% elseif route in ['app_competences', 'app_rt1', 'app_rt2', 'app_rt3'] %}
+        {% set etage = '1' %}
+    {% elseif route == 'app_more' %}
+        {% set etage = '2' %}
+    {% elseif route == 'app_cv' %}
+        {% set etage = '3' %}
+    {% elseif route == 'app_labs' %}
+        {% set etage = '4' %}
+    {% endif %}
+
+    {# Portes d'ascenseur qui s'ouvrent à l'arrivée sur un étage (animation CSS) #}
+    {% block portes %}
+        <div class="portes" aria-hidden="true">
+            <div class="porte porte-gauche"></div>
+            <div class="porte porte-droite"></div>
+        </div>
+    {% endblock %}
+
+    <header class="enseigne">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-2">
+            <a class="marque" href="{{ path('app_home') }}">Hôtel Mehdy</a>
+
+            {# La navigation est le panneau de l'ascenseur #}
+            <nav aria-label="Ascenseur : étages de l’hôtel">
+                <ul class="ascenseur">
+                    <li><span class="indicateur" title="Étage actuel">{{ etage }}</span></li>
+                    <li>
+                        <a class="etage {{ etage == 'RDC' ? 'actif' }}" href="{{ path('app_presentation') }}">
+                            <span class="etage-btn">RDC</span><span class="etage-nom">Présentation</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="etage {{ etage == '1' ? 'actif' }}" href="{{ path('app_competences') }}">
+                            <span class="etage-btn">1</span><span class="etage-nom">Compétences</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="etage {{ etage == '2' ? 'actif' }}" href="{{ path('app_more') }}">
+                            <span class="etage-btn">2</span><span class="etage-nom">Find out more</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="etage {{ etage == '3' ? 'actif' }}" href="{{ path('app_cv') }}">
+                            <span class="etage-btn">3</span><span class="etage-nom">CV</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="etage {{ etage == '4' ? 'actif' }}" href="{{ path('app_labs') }}">
+                            <span class="etage-btn">4</span><span class="etage-nom">Labs</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main class="container mt-4">
+        {# Bandeau du couloir en haut de chaque étage (remplacé par le hall au RDC) #}
+        {% block bandeau %}
+            <div class="bandeau mb-4">
+                <img src="{{ asset('images/hotel/couloir.svg') }}" alt="" class="pixel">
+            </div>
+        {% endblock %}
         {% block body %}{% endblock %}
     </main>
 
-    {# Bouton du concierge, fixé en bas à droite (classes Bootstrap, pas de CSS) #}
-    <button class="btn btn-warning position-fixed bottom-0 end-0 m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#concierge" aria-controls="concierge">
-        🛎️ Concierge
+    {# Bouton du concierge, fixé en bas à droite #}
+    <button class="btn concierge-btn position-fixed bottom-0 end-0 me-3 mb-5" type="button" data-bs-toggle="offcanvas" data-bs-target="#concierge" aria-controls="concierge">
+        <img src="{{ asset('images/hotel/majordome.svg') }}" alt=""> Concierge
     </button>
 
     {# Panneau du concierge : un offcanvas Bootstrap qui glisse depuis la droite #}
     <aside class="offcanvas offcanvas-end" tabindex="-1" id="concierge" aria-labelledby="concierge-titre">
         <div class="offcanvas-header">
-            <h2 class="offcanvas-title h5" id="concierge-titre">Le concierge</h2>
+            <img src="{{ asset('images/hotel/majordome.svg') }}" alt="" class="concierge-portrait">
+            <h2 class="offcanvas-title h5" id="concierge-titre">Alfred, le concierge</h2>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column">
             <div id="chat-messages" class="flex-grow-1 overflow-auto mb-3">
-                <p><strong>Concierge :</strong> Bienvenue à l’hôtel ! Que puis-je faire pour vous ?</p>
+                <p><strong>Alfred :</strong> Bienvenue à l’hôtel ! Posez-moi vos questions sur Mehdy : son parcours, ses projets, ce qu’il recherche…</p>
             </div>
             {# data-url : l'adresse de l'API, générée par Twig et lue par chat.js #}
             <form id="chat-form" data-url="{{ path('api_chat') }}">
                 <div class="input-group">
-                    <input type="text" id="chat-input" class="form-control" maxlength="300" placeholder="Posez votre question…" required>
+                    <input type="text" id="chat-input" class="form-control" maxlength="300" placeholder="Votre question…" aria-label="Votre question" required>
                     <button class="btn btn-primary" type="submit">Envoyer</button>
                 </div>
             </form>
@@ -58,7 +106,7 @@
         </div>
     </aside>
 
-    <footer class="container text-center py-4 mt-5 border-top">
+    <footer class="container text-center py-4 mt-5">
         <p class="mb-0">© 2026 Mehdy Bouaouz · Contenu sous licence CC BY-NC-ND 4.0 ·
             <a href="{{ path('app_mentions') }}">Mentions légales</a></p>
     </footer>

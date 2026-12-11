@@ -3,7 +3,10 @@ const formulaire = document.getElementById('chat-form');
 const champ = document.getElementById('chat-input');
 const zone = document.getElementById('chat-messages');
 
-// Ajoute un message dans la zone de discussion
+// Mémoire de la conversation (envoyée au serveur pour qu'Alfred se souvienne)
+const historique = [];
+
+// Ajoute un message dans la zone de discussion et le renvoie
 function afficher(auteur, texte) {
     const p = document.createElement('p');
     const nom = document.createElement('strong');
@@ -13,6 +16,7 @@ function afficher(auteur, texte) {
     p.appendChild(document.createTextNode(texte));
     zone.appendChild(p);
     zone.scrollTop = zone.scrollHeight;
+    return p;
 }
 
 formulaire.addEventListener('submit', async (e) => {
@@ -22,17 +26,24 @@ formulaire.addEventListener('submit', async (e) => {
 
     afficher('Vous', message);
     champ.value = '';
+    const attente = afficher('Alfred', '…');
 
     try {
-        // Envoi du message au ChatController en JSON
+        // Envoi de la question et de l'historique au ChatController, en JSON
         const rep = await fetch(formulaire.dataset.url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: message }),
+            body: JSON.stringify({ message: message, historique: historique }),
         });
         const data = await rep.json();
-        afficher('Concierge', data.reponse);
+        attente.remove();
+        afficher('Alfred', data.reponse);
+
+        // On garde l'échange en mémoire pour la question suivante
+        historique.push({ role: 'user', texte: message });
+        historique.push({ role: 'model', texte: data.reponse });
     } catch {
-        afficher('Concierge', 'Je suis indisponible pour le moment.');
+        attente.remove();
+        afficher('Alfred', 'Je suis momentanément indisponible.');
     }
 });

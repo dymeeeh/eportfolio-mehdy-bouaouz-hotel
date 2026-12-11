@@ -5,22 +5,35 @@
 
 {% block title %}Welcome{% endblock %}
 
+{# Devant l'hôtel, on n'est pas encore dans l'ascenseur : pas de portes #}
+{% block portes %}{% endblock %}
+{% block body_class %}exterieur{% endblock %}
+{% block bandeau %}{% endblock %}
+
 {% block body %}
     <h1>Welcome to Mehdy's Hotel</h1>
 
     <section class="facade mb-4">
-        <h2>The hotel</h2>
+        <h2 class="visually-hidden">The hotel</h2>
         <div class="scene">
             {# alt="" : les montgolfières sont décoratives #}
             <img src="{{ asset('images/hotel/montgolfiere-rouge.svg') }}" alt="" class="ballon ballon-1">
             <img src="{{ asset('images/hotel/montgolfiere-bleue.svg') }}" alt="" class="ballon ballon-2">
+
             {# Cliquer sur la façade fait entrer dans l'hôtel #}
             <a href="{{ path('app_presentation') }}">
-                <img src="{{ asset('images/hotel/facade.svg') }}" alt="Façade de l’hôtel : entrer" class="facade-img">
+                <img src="{{ asset('images/hotel/facade.svg') }}" alt="Hotel façade: enter" class="facade-img">
             </a>
+
+            {# Le majordome attend devant la porte : un clic ouvre le concierge #}
+            <button type="button" class="majordome" data-bs-toggle="offcanvas" data-bs-target="#concierge" aria-controls="concierge">
+                <span class="bulle">Need help?</span>
+                <img src="{{ asset('images/hotel/majordome.svg') }}" alt="Talk to Alfred, the concierge">
+            </button>
         </div>
+
         <p class="banderole">BUT R&amp;T · Cybersecurity · Looking for a systems, security &amp; cloud apprenticeship (Lyon, Sept 2027)</p>
-        <a href="{{ path('app_presentation') }}" class="btn btn-warning btn-lg">🚪 Enter the hotel</a>
+        <p><a href="{{ path('app_presentation') }}" class="btn btn-primary btn-lg">Enter the hotel</a></p>
     </section>
 
     <section class="mb-4">

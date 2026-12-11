@@ -3,36 +3,38 @@
 {% block title %}Aile {{ aile.code }}{% endblock %}
 
 {% block body %}
-    <h1>1er étage · Aile {{ aile.code }}</h1>
-    <p class="lead">{{ aile.titre }} · {{ aile.niveau }}</p>
+    <p class="etage-label">1er étage · Aile {{ aile.code }}</p>
+    <h1>{{ aile.titre }}</h1>
+    <p class="lead">{{ aile.niveau }}</p>
 
-    {# Une section par AC ; l'id sert d'ancre (ex. /competences/rt1#AC11.05) #}
+    {# Une chambre par apprentissage critique : AC11.05 devient la chambre 1105 #}
     {% for ac in aile.acs %}
-        <section id="{{ ac.code }}" class="card mb-4">
-            <div class="card-body">
-                <h2 class="h4">{{ ac.code }} · {{ ac.intitule }}</h2>
-
+        <section id="{{ ac.code }}" class="card chambre mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h2 class="h5 mb-0">Chambre {{ ac.code|replace({'AC': '', '.': ''}) }} · {{ ac.code }}</h2>
                 {% if ac.niveau %}
-                    <span class="badge bg-success">Auto-évaluation : {{ ac.niveau }}/4</span>
+                    <span class="badge bg-success">Niveau {{ ac.niveau }}/4</span>
                 {% else %}
-                    <span class="badge bg-secondary">Auto-évaluation à venir</span>
+                    <span class="badge bg-secondary">à venir</span>
                 {% endif %}
+            </div>
+            <div class="card-body">
+                <p class="fw-bold">{{ ac.intitule }}</p>
 
-                <h3 class="h5 mt-3">Preuve</h3>
+                <h3 class="h6">Preuve</h3>
                 {% if ac.preuve %}
                     <p>{{ ac.preuve }}</p>
-                    {% if ac.image %}
-                        {# ~ colle deux textes : le dossier + le nom du fichier #}
-                        <img src="{{ asset('images/preuves/' ~ ac.image) }}" alt="Preuve de l’{{ ac.code }}" class="img-fluid rounded">
-                    {% endif %}
                 {% else %}
-                    <p>Preuve à venir.</p>
+                    <p class="text-muted">Preuve en cours de préparation.</p>
+                {% endif %}
+                {% if ac.image %}
+                    <img src="{{ asset('images/preuves/' ~ ac.image) }}" alt="Preuve de l’{{ ac.code }}" class="img-fluid mb-3">
                 {% endif %}
 
-                <h3 class="h5 mt-3">Analyse réflexive (Gibbs)</h3>
+                <h3 class="h6">Analyse réflexive (Gibbs)</h3>
                 {% if ac.gibbs %}
                     <ol>
-                        <li><strong>Description :</strong> {{ ac.gibbs.description }}</li>
+                        <li><strong>Situation :</strong> {{ ac.gibbs.description }}</li>
                         <li><strong>Ressenti :</strong> {{ ac.gibbs.ressenti }}</li>
                         <li><strong>Évaluation :</strong> {{ ac.gibbs.evaluation }}</li>
                         <li><strong>Analyse :</strong> {{ ac.gibbs.analyse }}</li>
@@ -40,11 +42,11 @@
                         <li><strong>Plan d’action :</strong> {{ ac.gibbs.plan }}</li>
                     </ol>
                 {% else %}
-                    <p>Analyse en cours de rédaction.</p>
+                    <p class="text-muted">Analyse en cours de rédaction.</p>
                 {% endif %}
             </div>
         </section>
     {% endfor %}
 
-    <a href="{{ path('app_competences') }}">← Retour au couloir des compétences</a>
+    <a href="{{ path('app_competences') }}" class="btn btn-outline-light">← Retour au couloir</a>
 {% endblock %}
