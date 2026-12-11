@@ -1,49 +1,69 @@
 <!DOCTYPE html>
-{# lang vaut "fr" par défaut ; home et more le remplacent par "en" #}
 <html lang="{% block lang %}fr{% endblock %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Hôtel{% endblock %} · Mehdy Bouaouz</title>
-    {# Thème Bootswatch sombre (comme au TP 2), puis ton propre style #}
+    <title>{% block title %}Accueil{% endblock %} · Mehdy Bouaouz</title>
     <link rel="stylesheet" href="https://bootswatch.com/5/darkly/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    {% block stylesheets %}{% endblock %}
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-        <div class="container-fluid">
-            {# path('app_home') fabrique l'URL à partir du nom de la route #}
-            <a class="navbar-brand" href="{{ path('app_home') }}">Mehdy Bouaouz</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_presentation') }}">RDC · Présentation</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_competences') }}">1er · Compétences</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_more') }}">2e · Find out more</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_cv') }}">3e · CV</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_labs') }}">4e · Labs</a></li>
-                </ul>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand" href="{{ path('app_home') }}">Hôtel Mehdy</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_presentation') }}">RDC · Présentation</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_competences') }}">1er · Compétences</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_more') }}">2e · Find out more</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_cv') }}">3e · CV</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_labs') }}">4e · Labs</a></li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <main class="container mt-4">
         {% block body %}{% endblock %}
     </main>
 
-    <footer class="container mt-5 mb-3 text-center">
-        <p>© 2026 Mehdy Bouaouz · Contenu sous licence
-            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr">CC BY-NC-ND 4.0</a>
-            · <a href="{{ path('app_mentions') }}">Mentions légales</a>
-        </p>
+    {# Bouton du concierge, fixé en bas à droite (classes Bootstrap, pas de CSS) #}
+    <button class="btn btn-warning position-fixed bottom-0 end-0 m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#concierge" aria-controls="concierge">
+        🛎️ Concierge
+    </button>
+
+    {# Panneau du concierge : un offcanvas Bootstrap qui glisse depuis la droite #}
+    <aside class="offcanvas offcanvas-end" tabindex="-1" id="concierge" aria-labelledby="concierge-titre">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5" id="concierge-titre">Le concierge</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="chat-messages" class="flex-grow-1 overflow-auto mb-3">
+                <p><strong>Concierge :</strong> Bienvenue à l’hôtel ! Que puis-je faire pour vous ?</p>
+            </div>
+            {# data-url : l'adresse de l'API, générée par Twig et lue par chat.js #}
+            <form id="chat-form" data-url="{{ path('api_chat') }}">
+                <div class="input-group">
+                    <input type="text" id="chat-input" class="form-control" maxlength="300" placeholder="Posez votre question…" required>
+                    <button class="btn btn-primary" type="submit">Envoyer</button>
+                </div>
+            </form>
+            <p class="small text-muted mt-2 mb-0">Réponses générées par Gemini (Google). N’écrivez pas d’informations personnelles.</p>
+        </div>
+    </aside>
+
+    <footer class="container text-center py-4 mt-5 border-top">
+        <p class="mb-0">© 2026 Mehdy Bouaouz · Contenu sous licence CC BY-NC-ND 4.0 ·
+            <a href="{{ path('app_mentions') }}">Mentions légales</a></p>
     </footer>
 
-    {# Script Bootstrap (comme au TP 2) : nécessaire pour le menu sur mobile #}
-    {% block javascripts %}
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    {% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/chat.js') }}" defer></script>
 </body>
 </html>
