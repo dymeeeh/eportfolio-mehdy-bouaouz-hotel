@@ -73,6 +73,19 @@ GEMINI_API_KEY=votre_cle
 
 Sans clé, le concierge répond avec sa FAQ. Le fichier `.env.local` n'est jamais versionné.
 
+### Configurer le concierge (facultatif)
+
+Le concierge utilise l’API Gemini (offre gratuite). La clé n’est **jamais** dans le dépôt.
+
+1. Créer une clé sur https://aistudio.google.com/apikey
+2. Créer un fichier `.env.local` à la racine du projet :
+   ```
+   GEMINI_API_KEY=votre_cle
+   ```
+3. Relancer le serveur : `symfony server:stop` puis `symfony serve`
+
+Sans clé, le site fonctionne : le concierge répond avec une FAQ de secours.
+
 ## Documentation
 
 - [Gabarit des pages](docs/gabarit-page.drawio) : la structure qui se répète sur chaque page
