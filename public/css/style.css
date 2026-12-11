@@ -1,0 +1,69 @@
+/* Police pixel pour les titres (thème jeu vidéo) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+h1,
+.navbar-brand {
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 1.6rem;
+    color: #f0ad4e;
+    margin-bottom: 1.5rem;
+}
+
+/* Façade de l'hôtel : ciel en haut, bâtiment en bas */
+.facade {
+    background: linear-gradient(#1e3c72, #2a5298 60%, #4a3728 60%);
+    border: 4px solid #f0ad4e;
+    min-height: 320px;
+}
+
+.facade h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+}
+
+/* Banderole qui flotte */
+.banderole {
+    display: inline-block;
+    background: #c0392b;
+    color: #fff;
+    padding: 0.6rem 1.5rem;
+    border: 3px solid #fff;
+    font-weight: bold;
+    animation: flotte 3s ease-in-out infinite;
+}
+
+@keyframes flotte {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-6px) rotate(1deg); }
+}
+
+/* Cartes : montent légèrement au survol */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Boutons carrés, façon jeu vidéo */
+.btn {
+    border-radius: 0;
+}
+
+/* Les images ne dépassent jamais de l'écran */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Téléphone : titres plus petits */
+@media (max-width: 576px) {
+    h1 { font-size: 1.1rem; }
+    .navbar-brand { font-size: 0.9rem; }
+}
