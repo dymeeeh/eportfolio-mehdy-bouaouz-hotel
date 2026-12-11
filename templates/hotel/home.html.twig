@@ -8,12 +8,19 @@
 {% block body %}
     <h1>Welcome to Mehdy's Hotel</h1>
 
-    <section class="facade card mb-4">
-        <div class="card-body text-center">
-            <h2>The hotel</h2>
-            <p class="banderole">BUT R&amp;T · Cybersecurity · Looking for a systems, security &amp; cloud apprenticeship (Lyon, Sept 2027)</p>
-            <a href="{{ path('app_presentation') }}" class="btn btn-primary btn-lg">Enter the hotel</a>
+    <section class="facade mb-4">
+        <h2>The hotel</h2>
+        <div class="scene">
+            {# alt="" : les montgolfières sont décoratives #}
+            <img src="{{ asset('images/hotel/montgolfiere-rouge.svg') }}" alt="" class="ballon ballon-1">
+            <img src="{{ asset('images/hotel/montgolfiere-bleue.svg') }}" alt="" class="ballon ballon-2">
+            {# Cliquer sur la façade fait entrer dans l'hôtel #}
+            <a href="{{ path('app_presentation') }}">
+                <img src="{{ asset('images/hotel/facade.svg') }}" alt="Façade de l’hôtel : entrer" class="facade-img">
+            </a>
         </div>
+        <p class="banderole">BUT R&amp;T · Cybersecurity · Looking for a systems, security &amp; cloud apprenticeship (Lyon, Sept 2027)</p>
+        <a href="{{ path('app_presentation') }}" class="btn btn-warning btn-lg">🚪 Enter the hotel</a>
     </section>
 
     <section class="mb-4">

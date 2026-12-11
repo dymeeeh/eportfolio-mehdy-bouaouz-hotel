@@ -13,16 +13,62 @@ h1 {
     margin-bottom: 1.5rem;
 }
 
-/* Façade de l'hôtel : ciel en haut, bâtiment en bas */
+/* Façade : ciel de nuit en dégradé, contenu centré */
 .facade {
-    background: linear-gradient(#1e3c72, #2a5298 60%, #4a3728 60%);
+    background: linear-gradient(#1e3c72, #5b8bd4);
     border: 4px solid #f0ad4e;
-    min-height: 320px;
+    padding: 1.5rem;
+    text-align: center;
+    overflow: hidden;
 }
 
 .facade h2 {
     font-family: 'Press Start 2P', monospace;
     font-size: 1.2rem;
+}
+
+/* Scène : les montgolfières se placent par-dessus la façade */
+.scene {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto 1rem;
+}
+
+.facade-img {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated; /* garde les pixels nets */
+    transition: filter 0.3s;
+}
+
+/* La façade s'éclaire au survol */
+.scene a:hover .facade-img {
+    filter: brightness(1.2);
+}
+
+/* Montgolfières qui flottent */
+.ballon {
+    position: absolute;
+    image-rendering: pixelated;
+    animation: vol 6s ease-in-out infinite;
+}
+
+.ballon-1 {
+    width: 12%;
+    left: 4%;
+    top: 4%;
+}
+
+.ballon-2 {
+    width: 9%;
+    right: 6%;
+    top: 14%;
+    animation-delay: -3s; /* décalée pour ne pas bouger en même temps */
+}
+
+@keyframes vol {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-15px); }
 }
 
 /* Banderole qui flotte */
