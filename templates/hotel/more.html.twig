@@ -1,25 +1,33 @@
 {% extends 'base.html.twig' %}
 
 {% block lang %}en{% endblock %}
+
 {% block title %}Find out more{% endblock %}
 
 {% block body %}
     <h1>2nd floor · Find out more</h1>
 
-    <section>
-        <h2>Sport</h2>
-        <img src="{{ asset('images/sport.jpg') }}" alt="[Décris la photo]" class="img-fluid rounded">
-        <p>[Calisthenics, running… what it brings you]</p>
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">Sport</h2>
+            <p>I train several times a week: weight training, calisthenics and running. I also track my nutrition closely. Sport teaches me discipline and consistency, which I apply to my studies and my labs.</p>
+            <img src="{{ asset('images/sport.jpg') }}" alt="Sport" class="img-fluid rounded">
+        </div>
     </section>
 
-    <section>
-        <h2>Travel</h2>
-        <img src="{{ asset('images/voyage.jpg') }}" alt="[Décris la photo]" class="img-fluid rounded">
-        <p>[A trip or a bivouac you remember]</p>
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">Travel</h2>
+            <p>I love travelling and discovering new places, from city trips to bivouacs in the mountains of the Drôme. My next goal is a solo trip abroad.</p>
+            <img src="{{ asset('images/voyage.jpg') }}" alt="Travel" class="img-fluid rounded">
+        </div>
     </section>
 
-    <section>
-        <h2>Cybersecurity labs</h2>
-        <p>[TryHackMe, home lab: why you do it outside class]</p>
+    <section class="card mb-4">
+        <div class="card-body">
+            <h2 class="h4">Cybersecurity labs</h2>
+            <p>In my free time, I practise on TryHackMe and build my own labs (Splunk, AWS, Terraform).</p>
+            <a href="{{ path('app_labs') }}" class="btn btn-outline-light">Visit the 4th floor</a>
+        </div>
     </section>
 {% endblock %}

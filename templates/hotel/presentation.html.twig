@@ -5,27 +5,35 @@
 {% block body %}
     <h1>Rez-de-chaussée · Présentation</h1>
 
-    <section>
+    <section class="mb-4 text-center">
         <h2>La statue du hall</h2>
-        {# Clic sur la statue → descend jusqu'à la vidéo (ancre #video, vue en M2) #}
+        <p>Cliquez sur la statue pour lancer ma vidéo de présentation.</p>
+        {# Le lien #video fait descendre la page jusqu'à la vidéo #}
         <a href="#video">
-            <img src="{{ asset('images/statue.png') }}" alt="Statue de Mehdy, cliquer pour voir la vidéo CV" class="img-fluid">
+            <img src="{{ asset('images/statue.png') }}" alt="Statue pixel de Mehdy dans le hall de l’hôtel" class="img-fluid mb-3" style="max-height: 300px;">
         </a>
-        <video id="video" src="{{ asset('videos/cv.mp4') }}" controls class="w-100 mt-3"></video>
+        <video id="video" src="{{ asset('videos/cv.mp4') }}" controls class="w-100 rounded">
+            Votre navigateur ne peut pas lire cette vidéo.
+        </video>
     </section>
 
-    <section>
+    <section class="mb-4">
         <h2>Qui je suis</h2>
-        <p>Étudiant en 1re année de BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, à l'IUT de Roanne. [Complète en 2 ou 3 phrases]</p>
+        <p>Je m’appelle Mehdy Bouaouz, j’ai 20 ans et je suis en 1re année de BUT Réseaux &amp; Télécommunications, parcours Cybersécurité, à l’IUT de Roanne. Je viens de la Drôme, j’ai un bac général maths, physique et SVT, et j’ai travaillé en parallèle de mes études, notamment chez McDonald’s et Autogrill.</p>
     </section>
 
-    <section>
+    <section class="mb-4">
         <h2>Mon objectif</h2>
-        <p>Une alternance d'administrateur réseaux &amp; sécurité à Lyon, dès septembre 2027, pour aller ensuite vers le Cloud Security.</p>
+        <p>Je veux devenir <strong>Cloud Security Engineer</strong>. Pour y arriver, je cherche une alternance systèmes, sécurité &amp; cloud à Lyon dès septembre 2027, puis je vise une école d’ingénieurs en apprentissage. En dehors des cours, je construis un home lab de détection avec Splunk et je prépare des projets AWS avec Terraform.</p>
     </section>
 
-    <section>
-        <h2>Visiter l'hôtel</h2>
-        <p>Compétences au 1er étage, loisirs au 2e, CV au 3e, labs au 4e.</p>
+    <section class="mb-4">
+        <h2>Visiter l’hôtel</h2>
+        <ul>
+            <li><a href="{{ path('app_competences') }}">1er étage · Compétences</a> : mes preuves pour chaque apprentissage du BUT</li>
+            <li><a href="{{ path('app_more') }}">2e étage · Find out more</a> : sport et voyages</li>
+            <li><a href="{{ path('app_cv') }}">3e étage · CV</a> : mon parcours et mon CV en PDF</li>
+            <li><a href="{{ path('app_labs') }}">4e étage · Labs</a> : mes projets cybersécurité et cloud</li>
+        </ul>
     </section>
 {% endblock %}
