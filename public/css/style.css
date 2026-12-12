@@ -568,3 +568,24 @@ img {
     .etage { width: 3.6rem; }
     .etage-nom { font-size: 0.6rem; }
 }
+
+/* ===== Chambres des AC ===== */
+.synthese {
+    color: var(--ambre-clair);
+    font-size: 1.05rem;
+}
+
+.bilan .card-body {
+    border-left: 4px solid var(--ambre);
+}
+
+/* Analyse de Gibbs repliable */
+.gibbs summary {
+    color: var(--ambre);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gibbs li {
+    margin-bottom: 0.4rem;
+}

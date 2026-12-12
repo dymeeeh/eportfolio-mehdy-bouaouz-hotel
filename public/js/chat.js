@@ -28,12 +28,17 @@ formulaire.addEventListener('submit', async (e) => {
     champ.value = '';
     const attente = afficher('Alfred', '…');
 
+    // Au bout de 30 secondes, on abandonne la requête
+    const controleur = new AbortController();
+    const minuteur = setTimeout(() => controleur.abort(), 30000);
+
     try {
         // Envoi de la question et de l'historique au ChatController, en JSON
         const rep = await fetch(formulaire.dataset.url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ message: message, historique: historique }),
+            signal: controleur.signal,
         });
         const data = await rep.json();
         attente.remove();
@@ -44,6 +49,8 @@ formulaire.addEventListener('submit', async (e) => {
         historique.push({ role: 'model', texte: data.reponse });
     } catch {
         attente.remove();
-        afficher('Alfred', 'Je suis momentanément indisponible.');
+        afficher('Alfred', 'Je suis momentanément indisponible. Réessayez dans un instant.');
+    } finally {
+        clearTimeout(minuteur);
     }
 });

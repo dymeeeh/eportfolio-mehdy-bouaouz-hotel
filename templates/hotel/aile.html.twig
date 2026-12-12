@@ -7,33 +7,52 @@
     <h1>{{ aile.titre }}</h1>
     <p class="lead">{{ aile.niveau }}</p>
 
+    {# Bilan de la compétence : ce que je sais faire aujourd'hui #}
+    <section class="card bilan mb-4">
+        <h2 class="card-header h5">Bilan de l’aile {{ aile.code }}</h2>
+        <div class="card-body">
+            <p class="mb-0">{{ aile.bilan }}</p>
+        </div>
+    </section>
+
     {# Une chambre par apprentissage critique : AC11.05 devient la chambre 1105 #}
     {% for ac in aile.acs %}
         <section id="{{ ac.code }}" class="card chambre mb-4">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h2 class="h5 mb-0">Chambre {{ ac.code|replace({'AC': '', '.': ''}) }} · {{ ac.code }}</h2>
-                {% if ac.niveau %}
+                <div>
+                    {% if ac.cle %}
+                        <span class="badge bg-warning text-dark">★ Clé pour mon alternance</span>
+                    {% endif %}
                     <span class="badge bg-success">Niveau {{ ac.niveau }}/4</span>
-                {% else %}
-                    <span class="badge bg-secondary">à venir</span>
-                {% endif %}
+                </div>
             </div>
             <div class="card-body">
                 <p class="fw-bold">{{ ac.intitule }}</p>
 
-                <h3 class="h6">Preuve</h3>
-                {% if ac.preuve %}
-                    <p>{{ ac.preuve }}</p>
-                {% else %}
-                    <p class="text-muted">Preuve en cours de préparation.</p>
-                {% endif %}
-                {% if ac.image %}
-                    <img src="{{ asset('images/preuves/' ~ ac.image) }}" alt="Preuve de l’{{ ac.code }}" class="img-fluid mb-3">
-                {% endif %}
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <div class="cadre-dore">
+                            <img src="{{ asset('images/preuves/' ~ ac.image) }}" alt="Preuve de l’{{ ac.code }} : {{ ac.titre }}">
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h3 class="h6">Ce que je sais faire</h3>
+                        <p class="synthese">{{ ac.synthese }}</p>
 
-                <h3 class="h6">Analyse réflexive (Gibbs)</h3>
-                {% if ac.gibbs %}
-                    <ol>
+                        <h3 class="h6">La preuve · {{ ac.titre }} <span class="text-muted small">({{ ac.date }})</span></h3>
+                        <p class="small text-muted mb-1">{{ ac.contexte }}</p>
+                        <p>{{ ac.preuve }}</p>
+                        {% if ac.lien %}
+                            <a href="{{ ac.lien }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light">Voir le code sur GitHub</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {# L'analyse complète est repliée : un clic sur le résumé l'ouvre (balise HTML details) #}
+                <details class="gibbs mt-3">
+                    <summary>Mon analyse réflexive (modèle de Gibbs)</summary>
+                    <ol class="mt-2 mb-0">
                         <li><strong>Situation :</strong> {{ ac.gibbs.description }}</li>
                         <li><strong>Ressenti :</strong> {{ ac.gibbs.ressenti }}</li>
                         <li><strong>Évaluation :</strong> {{ ac.gibbs.evaluation }}</li>
@@ -41,9 +60,7 @@
                         <li><strong>Conclusion :</strong> {{ ac.gibbs.conclusion }}</li>
                         <li><strong>Plan d’action :</strong> {{ ac.gibbs.plan }}</li>
                     </ol>
-                {% else %}
-                    <p class="text-muted">Analyse en cours de rédaction.</p>
-                {% endif %}
+                </details>
             </div>
         </section>
     {% endfor %}

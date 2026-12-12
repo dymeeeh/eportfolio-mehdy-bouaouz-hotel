@@ -96,3 +96,9 @@ Sans clé, le site fonctionne : le concierge répond avec une FAQ de secours.
 **Mehdy Bouaouz** · BUT R&T Cybersécurité, IUT de Roanne · groupe TP B2
 
 Contenu du site sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr).
+## Design et intelligence artificielle
+
+- Thème : [Bootswatch Superhero](https://bootswatch.com/superhero/) (Bootstrap 5), personnalisé dans `public/css/style.css`.
+- Illustrations pixel art (façade, hall, couloir, majordome, statue, montgolfières) et feuille de style : réalisées avec l'aide d'une IA (Claude).
+- Alfred, le concierge : `ChatController` (route `/api/chat`) envoie la question à l'API Gemini avec une consigne limitée aux informations publiques. Si Gemini ne répond pas, une FAQ prend le relais.
+- La structure du site, les routes, le contrôleur `HotelController` et les templates Twig sont mon travail.
