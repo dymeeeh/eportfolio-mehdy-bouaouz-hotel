@@ -154,10 +154,7 @@ TXT;
             $resultat = $reponse->toArray();
             $texte = $resultat['candidates'][0]['content']['parts'][0]['text'] ?? null;
         } catch (\Throwable $e) {
-            // En développement seulement : on affiche l'erreur pour comprendre le problème
-            if ($this->getParameter('kernel.debug')) {
-                return $this->json(['reponse' => 'Erreur technique : ' . $e->getMessage()]);
-            }
+            // Gemini indisponible (surcharge 503, quota, réseau) : la FAQ prend le relais
             $texte = null;
         }
 
